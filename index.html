@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- TODO: Set the document title to the name of your application -->
+    <title>Lovable App</title>
+    <meta name="description" content="Lovable Generated Project" />
+    <meta name="author" content="Lovable" />
+
+    <!-- TODO: Update og:title to match your application name -->
+    <meta property="og:title" content="Lovable App" />
+    <meta property="og:description" content="Lovable Generated Project" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Lovable" />
+    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <script type="module" crossorigin src="/assets/index-RhqJbkS4.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CFP2m50C.css">
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script>
+    (function(){
+      const box = document.createElement('div');
+      box.style.cssText = 'position:fixed;bottom:10px;right:10px;width:320px;background:#111;color:#0f0;font:12px monospace;border:1px solid #0f0;padding:8px;z-index:9999';
+      box.innerHTML = '<div id="chatlog" style="height:120px;overflow:auto;margin-bottom:6px"></div><input id="chatin" style="width:70%" placeholder="query local models..."/><button id="chatsend">send</button>';
+      document.body.appendChild(box);
+      const log = box.querySelector('#chatlog');
+      box.querySelector('#chatsend').onclick = async () => {
+        const q = box.querySelector('#chatin').value;
+        log.textContent += '> '+q+'\\n';
+        try {
+          const r = await fetch('https://spew-skillet-studied.ngrok-free.dev/api/iris/chat', {method:'POST',headers:{'content-type':'application/json','ngrok-skip-browser-warning':'1'},body:JSON.stringify({prompt:q})});
+          const j = await r.json();
+          log.textContent += (j.response||JSON.stringify(j))+'\\n';
+        } catch(e){ log.textContent += 'err: '+e.message+'\\n'; }
+      };
+    })();
+  </script>
+</body>
+</html>
